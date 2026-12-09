@@ -1,0 +1,38 @@
+[project]
+name = "openet-geesebal"
+version = "0.6.0"
+authors = [
+    { name = "Anderson Ruhoff", email = "andersonruhoff@gmail.com" },
+    { name = "Leonardo Laipelt", email = "leolaipelt@gmail.com" },
+    { name = "Bruno Comini", email = "cominideandrade@gmail.com" },
+]
+description = "Earth Engine implementation of the GEESEBAL model"
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["GEESEBAL", "OpenET", "Earth Engine", "Evapotranspiration", "Landsat"]
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "earthengine-api >= 1.5.2",
+    "openet-core >= 0.7.0",
+    # "openet-refet-gee >= 0.2.0",
+    # "python-dateutil",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/et-brasil/openet-geesebal"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+# include = ["openet*"]
+exclude = ["examples*"]
