@@ -813,7 +813,7 @@ def cold_pixel(
     n_Ts_cold = ee.Number(fc_cold_pix.aggregate_mean('lst_nw'))
     n_long_cold = ee.Number(fc_cold_pix.aggregate_first('longitude'))
     n_lat_cold = ee.Number(fc_cold_pix.aggregate_first('latitude'))
-    n_ndvi_cold = ee.Number(fc_cold_pix.aggregate_mean('post_ndvi'))
+    n_ndvi_cold = ee.Number(fc_cold_pix.aggregate_mean('ndvi_pos'))
 
     # Dictionary
     d_cold_pixel = ee.Dictionary({
@@ -974,7 +974,7 @@ def hot_pixel(
     n_Ts_hot = ee.Number(fc_hot_pix.aggregate_mean('lst_nw'))
     n_long_hot = ee.Number(fc_hot_pix.aggregate_first('longitude'))
     n_lat_hot = ee.Number(fc_hot_pix.aggregate_first('latitude'))
-    n_ndvi_hot = ee.Number(fc_hot_pix.aggregate_first('post_ndvi'))
+    n_ndvi_hot = ee.Number(fc_hot_pix.aggregate_first('ndvi_pos'))
     n_Rn_hot = ee.Number(fc_hot_pix.aggregate_mean('rn_inst'))
     n_G_hot = ee.Number(fc_hot_pix.aggregate_mean('g_inst'))
     n_Tfac = ee.Number(fc_hot_pix.aggregate_first('tfac'))
