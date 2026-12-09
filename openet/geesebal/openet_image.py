@@ -1,3 +1,4 @@
+import inspect
 import pprint
 
 import ee
@@ -306,7 +307,12 @@ class Image:
         # LST can be built using the corrected emissivity proposed for collection 3,
         #   read from a separate source, or read from the source level 2 image
         if c2_lst_correct:
-            lst_image = openet.core.common.landsat_c2_sr_lst_correct(sr_image, ndvi_image)
+            if 'emissivity' in inspect.signature(
+                openet.core.common.landsat_c2_sr_lst_correct
+            ).parameters:
+                lst_image = openet.core.common.landsat_c2_sr_lst_correct(sr_image)
+            else:
+                lst_image = openet.core.common.landsat_c2_sr_lst_correct(sr_image, ndvi_image)
         elif ('lst_source' in kwargs.keys()) and kwargs['lst_source']:
             # Use an LST image from a separate LST source collection
             # Leaving param in kwargs for now so it will be written as an output property
