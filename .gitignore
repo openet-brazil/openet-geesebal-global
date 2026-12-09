@@ -25,9 +25,6 @@ dist/
 # MacOS
 *.DS_Store
 
-# Examples
-examples/single_image.ipynb
-
 # Backups locais de comparação
 openet/geesebal/model_original.py
 openet/geesebal/meteorology_original.py
