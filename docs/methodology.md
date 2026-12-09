@@ -68,3 +68,36 @@ Hot and cold endmembers are selected automatically using a simplified CIMEC appr
 | **Hot (dry)** | Hottest $T_s$ values from remaining pixels | 20% |
 
 ---
+
+---
+
+## 4. Model Inputs & Data Sources
+
+| Input | Source | Spatial Resolution | Temporal Resolution | GEE Snippet |
+| :--- | :--- | :--- | :--- | :--- |
+| Surface reflectance & LST | Landsat 5 / 7 / 8 / 9 C2 L2 | 30 m | 16-day | `LANDSAT/LT05\|LE07\|LC08\|LC09/C02/T1_L2` |
+| Air temp., humidity, pressure, wind, $R_{s\downarrow}$ | ERA5-Land Hourly | ~11 km | Hourly | `ECMWF/ERA5_LAND/HOURLY` |
+| Daily $T_{\min}$, $T_{\max}$, $R_{s\downarrow}$, Precip. | ERA5-Land Daily | ~11 km | Daily | `ECMWF/ERA5_LAND/DAILY_AGGR` |
+| Elevation | NASA SRTM | 30 m | Static | `USGS/SRTMGL1_003` |
+
+
+
+---
+
+## 5. Model Outputs & Metadata
+
+OpenET geeSEBAL returns daily `et` alongside intermediate and auxiliary bands: `ndvi`, `emissivity`, `ndwi`, `lai`, `albedo`, `lst`, `et_reference`, and `et_fraction`. Original scene metadata is preserved (`system:index`, `system:time_start`, `SPACECRAFT_ID`, `SOLAR_ZENITH_ANGLE`).
+
+---
+
+## 6. Key References
+
+- Allen, R.G. et al. (2013). *Automated Calibration of the METRIC-Landsat Evapotranspiration Process*. JAWRA, 49, 563–576.
+- Bastiaanssen, W.G.M. et al. (1998a, 1998b). *A remote sensing surface energy balance algorithm for land (SEBAL)*. J. Hydrol., 212–213, 198–229.
+- Jaafar, H.H., Ahmad, F.A. (2019). *Time series trends of Landsat-based ET using automated calibration in METRIC and SEBAL*. Remote Sens. Environ., 238, 111034.
+- Laipelt, L. et al. (2021). *Long-term monitoring of evapotranspiration using the SEBAL algorithm and Google Earth Engine cloud computing*. ISPRS J. Photogramm. Remote Sens., 178, 81–96.
+- Laipelt, L. et al. (2020). *Assessment of an Automated Calibration of the SEBAL Algorithm to Estimate Dry-Season Surface Energy Partitioning in a Forest–Savanna Transition in Brazil*.
+ Melton, F. et al. (2022). *OpenET: Filling a Critical Data Gap in Water Management for the Western United States*. JAWRA, 58(6), 971–994. 
+  USGS Publications
+- Volk, J.M. et al. (2024). *Assessing the Accuracy of OpenET Satellite-Based Evapotranspiration Data to Support Water Resource and Land Management Applications*. Nature Water, 2, 193–205.
+ 

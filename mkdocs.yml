@@ -6,16 +6,18 @@ repo_name: openet-brazil/openet-geesebal-global
 
 theme:
   name: material
+  icon:
+    logo: material/home
   palette:
     - scheme: default
-      primary: teal
-      accent: green
+      primary: indigo
+      accent: blue
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
-      primary: teal
-      accent: green
+      primary: indigo
+      accent: blue
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -27,7 +29,8 @@ theme:
 nav:
   - Home: index.md
   - Installation: installation.md
-  - Methodology & Updates: methodology.md
+  - Methodology: methodology.md
+  - Updates: updates.md
   - Examples: examples.md
 
 markdown_extensions:
