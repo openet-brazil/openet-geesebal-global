@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "OpenET geeSEBAL Global"
+authors:
+  - family-names: "Ruhoff"
+    given-names: "Anderson"
+  - family-names: "Laipelt"
+    given-names: "Leonardo"
+  - family-names: "Comini de Andrade"
+    given-names: "Bruno"
+  - family-names: "Kayser"
+    given-names: "Rafael"
+url: "https://github.com/openet-brazil/openet-geesebal-global"
+repository-code: "https://github.com/openet-brazil/openet-geesebal-global"
+license: "Apache-2.0"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Laipelt"
+      given-names: "Leonardo"
+    - family-names: "Kayser"
+      given-names: "Rafael Henrique Bloedow"
+    - family-names: "Fleischmann"
+      given-names: "Ayan Santos"
+    - family-names: "Ruhoff"
+      given-names: "Anderson"
+    - family-names: "Bastiaanssen"
+      given-names: "Wim"
+    - family-names: "Erickson"
+      given-names: "Tyler A."
+    - family-names: "Melton"
+      given-names: "Forrest"
+  title: "Long-term monitoring of evapotranspiration using the SEBAL algorithm and Google Earth Engine cloud computing"
+  journal: "ISPRS Journal of Photogrammetry and Remote Sensing"
+  volume: 178
+  start: 81
+  end: 96
+  year: 2021
+  doi: "10.1016/j.isprsjprs.2021.05.018"
