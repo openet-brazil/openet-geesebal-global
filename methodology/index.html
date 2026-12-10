@@ -1,0 +1,1048 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Global Google Earth Engine implementation of the geeSEBAL evapotranspiration model">
+      
+      
+      
+        <link rel="canonical" href="https://openet-brazil.github.io/openet-geesebal-global/methodology/">
+      
+      
+        <link rel="prev" href="../installation/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Methodology - OpenET geeSEBAL Global</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#methodology" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="OpenET geeSEBAL Global" class="md-header__button md-logo" aria-label="OpenET geeSEBAL Global" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenET geeSEBAL Global
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Methodology
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/openet-brazil/openet-geesebal-global" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    openet-brazil/openet-geesebal-global
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../installation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Methodology
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API & Parameters
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../updates/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Updates
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="OpenET geeSEBAL Global" class="md-nav__button md-logo" aria-label="OpenET geeSEBAL Global" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+
+    </a>
+    OpenET geeSEBAL Global
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/openet-brazil/openet-geesebal-global" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    openet-brazil/openet-geesebal-global
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodology
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-surface-energy-balance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Surface Energy Balance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Surface Energy Balance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#net-radiation-r_n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Net Radiation (\(R_n\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#land-surface-temperature-correction-t_stextcorr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Land Surface Temperature Correction (\(T_{s,\text{corr}}\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#soil-heat-flux-g" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Soil Heat Flux (\(G\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sensible-heat-flux-h-iterative-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensible Heat Flux (\(H\)) &amp; Iterative Calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#daily-evapotranspiration-et_24h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Daily Evapotranspiration (\(ET_{24h}\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-automated-endmember-selection-cimec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Automated Endmember Selection (CIMEC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-model-inputs-data-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Model Inputs &amp; Data Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-model-outputs-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Model Outputs &amp; Metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-key-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Key References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API & Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-surface-energy-balance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Surface Energy Balance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Surface Energy Balance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#net-radiation-r_n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Net Radiation (\(R_n\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#land-surface-temperature-correction-t_stextcorr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Land Surface Temperature Correction (\(T_{s,\text{corr}}\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#soil-heat-flux-g" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Soil Heat Flux (\(G\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sensible-heat-flux-h-iterative-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensible Heat Flux (\(H\)) &amp; Iterative Calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#daily-evapotranspiration-et_24h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Daily Evapotranspiration (\(ET_{24h}\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-automated-endmember-selection-cimec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Automated Endmember Selection (CIMEC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-model-inputs-data-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Model Inputs &amp; Data Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-model-outputs-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Model Outputs &amp; Metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-key-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Key References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="methodology">Methodology</h1>
+<p>The <strong>OpenET geeSEBAL</strong> model is based on the Surface Energy Balance Algorithm for Land (SEBAL; Bastiaanssen et al., 1998a, 1998b), adapted for automated cloud-based execution in Google Earth Engine (Laipelt et al., 2021) and extended in <strong>OpenET geeSEBAL Global</strong> for worldwide application.</p>
+<h2 id="1-surface-energy-balance">1. Surface Energy Balance</h2>
+<p>SEBAL estimates instantaneous latent heat flux (<span class="arithmatex">\(LE\)</span>) as the residual of the surface energy balance:</p>
+<div class="arithmatex">\[LE = R_n - H - G\]</div>
+<p>where <span class="arithmatex">\(R_n\)</span> is instantaneous net radiation, <span class="arithmatex">\(H\)</span> is instantaneous sensible heat flux, and <span class="arithmatex">\(G\)</span> is instantaneous soil heat flux.</p>
+<h3 id="net-radiation-r_n">Net Radiation (<span class="arithmatex">\(R_n\)</span>)</h3>
+<div class="arithmatex">\[R_n = (1 - \alpha) R_{s\downarrow} + R_{l\downarrow} - R_{l\uparrow} - (1 - \varepsilon_0) R_{l\downarrow}\]</div>
+<p>where <span class="arithmatex">\(\alpha\)</span> is surface albedo (Tasumi et al., 2008; Ke et al., 2016), <span class="arithmatex">\(R_{s\downarrow}\)</span> is incoming short-wave radiation, <span class="arithmatex">\(R_{l\downarrow}\)</span> is incoming long-wave radiation, <span class="arithmatex">\(R_{l\uparrow}\)</span> is outgoing long-wave radiation, and <span class="arithmatex">\(\varepsilon_0\)</span> is broad-band surface emissivity:</p>
+<div class="arithmatex">\[R_{l\downarrow} = 0.85 \left(-\ln(\tau_{sw})\right)^{0.09} \sigma T_a^4\]</div>
+<div class="arithmatex">\[R_{l\uparrow} = \varepsilon_0 \sigma T_s^4\]</div>
+<p>where <span class="arithmatex">\(\tau_{sw}\)</span> is broad-band atmospheric transmissivity (ASCE-EWRI, 2005) and <span class="arithmatex">\(\sigma\)</span> is the Stefan-Boltzmann constant.</p>
+<h3 id="land-surface-temperature-correction-t_stextcorr">Land Surface Temperature Correction (<span class="arithmatex">\(T_{s,\text{corr}}\)</span>)</h3>
+<p>Landsat Collection 2 <span class="arithmatex">\(LST\)</span> is adjusted to a common elevation datum (<span class="arithmatex">\(T_{s,\text{dem}}\)</span>) using SRTM elevation with a lapse rate of <span class="arithmatex">\(6.5\,^\circ\text{C}\,\text{km}^{-1}\)</span>, and terrain slope/aspect effects are corrected following Jaafar and Ahmad (2019) and Allen et al. (2006):</p>
+<div class="arithmatex">\[T_{s,\text{corr}} = T_{s,\text{dem}} + \frac{G_{sc} \, d_r \, \tau_{sw} (\cos\theta_{\text{slope}} - \cos\theta_{\text{flat}})}{\rho_a \, c_p \cdot 0.05}\]</div>
+<h3 id="soil-heat-flux-g">Soil Heat Flux (<span class="arithmatex">\(G\)</span>)</h3>
+<p>Following Bastiaanssen (2000):</p>
+<div class="arithmatex">\[G = R_n (T_s - 273.15)(0.0038 + 0.0074 \alpha)(1 - 0.98 \, \text{NDVI}^4)\]</div>
+<p>For water bodies (<span class="arithmatex">\(\text{NDWI} &gt; 0\)</span>), <strong>geeSEBAL Global</strong> sets <span class="arithmatex">\(G = 0.2 \, R_n\)</span>.</p>
+<h3 id="sensible-heat-flux-h-iterative-calibration">Sensible Heat Flux (<span class="arithmatex">\(H\)</span>) &amp; Iterative Calibration</h3>
+<div class="arithmatex">\[H = \rho \, c_p \frac{dT}{r_{ah}}, \qquad dT = a + b \, T_s\]</div>
+<p>where <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span> are calibrated per scene from extreme endmembers:
+- <strong>Cold (wet) endmember</strong>: <span class="arithmatex">\(H_{\text{cold}} = 0\)</span>, <span class="arithmatex">\(dT_{\text{cold}} = 0\)</span>, <span class="arithmatex">\(LE_{\text{cold}} = R_n - G\)</span>.
+- <strong>Hot (dry) endmember</strong>: <span class="arithmatex">\(LE_{\text{hot}} = 0\)</span>, <span class="arithmatex">\(H_{\text{hot}} = R_{n,\text{hot}} - G_{\text{hot}}\)</span>, <span class="arithmatex">\(dT_{\text{hot}} = \frac{H_{\text{hot}} r_{ah,\text{hot}}}{\rho_{\text{hot}} c_p}\)</span>.</p>
+<p>Atmospheric stability is corrected iteratively using Monin-Obukhov similarity theory (<span class="arithmatex">\(L\)</span>, <span class="arithmatex">\(\psi_m\)</span>, <span class="arithmatex">\(\psi_h\)</span>) to update friction velocity <span class="arithmatex">\(u_*\)</span> and aerodynamic resistance <span class="arithmatex">\(r_{ah}\)</span>.</p>
+<h3 id="daily-evapotranspiration-et_24h">Daily Evapotranspiration (<span class="arithmatex">\(ET_{24h}\)</span>)</h3>
+<p>From instantaneous <span class="arithmatex">\(LE\)</span>, the evaporative fraction <span class="arithmatex">\(\Lambda\)</span> is computed and assumed constant during daytime:</p>
+<div class="arithmatex">\[\Lambda = \frac{LE}{R_n - G}, \qquad ET_{24h} = \frac{\Lambda \, R_{n24h}}{\lambda}\]</div>
+<p>where <span class="arithmatex">\(R_{n24h}\)</span> is daily net radiation computed following FAO-56 (Allen et al., 1998) and <span class="arithmatex">\(\lambda\)</span> is the latent heat of vaporization of water.</p>
+<hr />
+<h2 id="2-automated-endmember-selection-cimec">2. Automated Endmember Selection (CIMEC)</h2>
+<p>Hot and cold endmembers are selected automatically using a simplified CIMEC approach (Allen et al., 2013) based on <span class="arithmatex">\(\text{NDVI}\)</span> and <span class="arithmatex">\(T_s\)</span> quantiles:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Endmember</th>
+<th style="text-align: left;">Selection Rule</th>
+<th style="text-align: left;">Quantile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Cold (wet)</strong></td>
+<td style="text-align: left;">Highest <span class="arithmatex">\(\text{NDVI}\)</span> values from pre-candidates</td>
+<td style="text-align: left;">5%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cold (wet)</strong></td>
+<td style="text-align: left;">Coldest <span class="arithmatex">\(T_s\)</span> values from remaining pixels</td>
+<td style="text-align: left;">20%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hot (dry)</strong></td>
+<td style="text-align: left;">Lowest <span class="arithmatex">\(\text{NDVI}\)</span> values from pre-candidates</td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hot (dry)</strong></td>
+<td style="text-align: left;">Hottest <span class="arithmatex">\(T_s\)</span> values from remaining pixels</td>
+<td style="text-align: left;">20%</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<hr />
+<h2 id="4-model-inputs-data-sources">4. Model Inputs &amp; Data Sources</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Spatial Resolution</th>
+<th style="text-align: left;">Temporal Resolution</th>
+<th style="text-align: left;">GEE Snippet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Surface reflectance &amp; LST</td>
+<td style="text-align: left;">Landsat 5 / 7 / 8 / 9 C2 L2</td>
+<td style="text-align: left;">30 m</td>
+<td style="text-align: left;">16-day</td>
+<td style="text-align: left;"><code>LANDSAT/LT05\|LE07\|LC08\|LC09/C02/T1_L2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Air temp., humidity, pressure, wind, <span class="arithmatex">\(R_{s\downarrow}\)</span></td>
+<td style="text-align: left;">ERA5-Land Hourly</td>
+<td style="text-align: left;">~11 km</td>
+<td style="text-align: left;">Hourly</td>
+<td style="text-align: left;"><code>ECMWF/ERA5_LAND/HOURLY</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Daily <span class="arithmatex">\(T_{\min}\)</span>, <span class="arithmatex">\(T_{\max}\)</span>, <span class="arithmatex">\(R_{s\downarrow}\)</span>, Precip.</td>
+<td style="text-align: left;">ERA5-Land Daily</td>
+<td style="text-align: left;">~11 km</td>
+<td style="text-align: left;">Daily</td>
+<td style="text-align: left;"><code>ECMWF/ERA5_LAND/DAILY_AGGR</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Elevation</td>
+<td style="text-align: left;">NASA SRTM</td>
+<td style="text-align: left;">30 m</td>
+<td style="text-align: left;">Static</td>
+<td style="text-align: left;"><code>USGS/SRTMGL1_003</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-model-outputs-metadata">5. Model Outputs &amp; Metadata</h2>
+<p>OpenET geeSEBAL returns daily <code>et</code> alongside intermediate and auxiliary bands: <code>ndvi</code>, <code>emissivity</code>, <code>ndwi</code>, <code>lai</code>, <code>albedo</code>, <code>lst</code>, <code>et_reference</code>, and <code>et_fraction</code>. Original scene metadata is preserved (<code>system:index</code>, <code>system:time_start</code>, <code>SPACECRAFT_ID</code>, <code>SOLAR_ZENITH_ANGLE</code>).</p>
+<hr />
+<h2 id="6-key-references">6. Key References</h2>
+<ul>
+<li>Allen, R.G. et al. (2013). <em>Automated Calibration of the METRIC-Landsat Evapotranspiration Process</em>. JAWRA, 49, 563–576.</li>
+<li>Bastiaanssen, W.G.M. et al. (1998a, 1998b). <em>A remote sensing surface energy balance algorithm for land (SEBAL)</em>. J. Hydrol., 212–213, 198–229.</li>
+<li>Jaafar, H.H., Ahmad, F.A. (2019). <em>Time series trends of Landsat-based ET using automated calibration in METRIC and SEBAL</em>. Remote Sens. Environ., 238, 111034.</li>
+<li>Laipelt, L. et al. (2021). <em>Long-term monitoring of evapotranspiration using the SEBAL algorithm and Google Earth Engine cloud computing</em>. ISPRS J. Photogramm. Remote Sens., 178, 81–96.</li>
+<li>Laipelt, L. et al. (2020). <em>Assessment of an Automated Calibration of the SEBAL Algorithm to Estimate Dry-Season Surface Energy Partitioning in a Forest–Savanna Transition in Brazil</em>.
+ Melton, F. et al. (2022). <em>OpenET: Filling a Critical Data Gap in Water Management for the Western United States</em>. JAWRA, 58(6), 971–994. 
+  USGS Publications</li>
+<li>Volk, J.M. et al. (2024). <em>Assessing the Accuracy of OpenET Satellite-Based Evapotranspiration Data to Support Water Resource and Land Management Applications</em>. Nature Water, 2, 193–205.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
